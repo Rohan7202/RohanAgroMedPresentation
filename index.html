@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Agro Med - Smart Crop Disease Detection | Hack Odisha Hackathon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Agricultural Background Overlay -->
+        <div class="agricultural-background"></div>
+        
+        <!-- Navigation Controls -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn" aria-label="Previous slide">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+            
+            <div class="slide-counter">
+                <span id="currentSlide">1</span> / <span id="totalSlides">11</span>
+            </div>
+            
+            <button class="nav-btn" id="nextBtn" aria-label="Next slide">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Slides Container -->
+        <div class="slides-container" id="slidesContainer">
+            
+            <!-- Slide 1: Title -->
+            <div class="slide active" data-slide="1">
+                <div class="slide-content title-slide">
+                    <div class="title-icon">🌱</div>
+                    <h1 class="main-title">Agro Med</h1>
+                    <h2 class="subtitle">Smart Crop Disease Detection</h2>
+                    <div class="hackathon-badge">🏆 Hack Odisha Hackathon</div>
+                    <div class="team-info">
+                        <div class="team-header">👥 Our Team</div>
+                        <p class="team-members">Rohan Kumar Sahoo • Shubham Parida • Piyush Tiwari • Pousali Dolai • Sidhiprada Pradhan</p>
+                        <p class="date">📅 September 6-7, 2025</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Problem Statement -->
+            <div class="slide" data-slide="2">
+                <div class="slide-content">
+                    <div class="slide-icon">🚨</div>
+                    <h2 class="slide-title">Problem Statement</h2>
+                    <ul class="bullet-list">
+                        <li><span class="bullet-icon">📈</span>Crop diseases cause 20-40% of global food loss annually</li>
+                        <li><span class="bullet-icon">⏰</span>Manual detection is slow, labor-intensive, and often inaccurate</li>
+                        <li><span class="bullet-icon">🌍</span>Existing solutions lack scalability and regional adaptation</li>
+                        <li class="solution"><span class="bullet-icon">🎯</span><strong>Solution:</strong> An automated, AI-powered disease diagnosis system for farmers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 3: Dataset Overview -->
+            <div class="slide" data-slide="3">
+                <div class="slide-content">
+                    <div class="slide-icon">📊</div>
+                    <h2 class="slide-title">Dataset Overview</h2>
+                    <ul class="bullet-list">
+                        <li><span class="bullet-icon">📸</span><strong>Total images:</strong> 13,324</li>
+                        <li><span class="bullet-icon">🏷️</span><strong>Total classes:</strong> 17 disease/healthy categories</li>
+                        <li><span class="bullet-icon">🌾</span><strong>Covers five major crops:</strong> Corn, Potato, Rice, Wheat, Sugarcane</li>
+                        <li><span class="bullet-icon">🔗</span><strong>Sources:</strong> PlantVillage, Kaggle, regional agricultural datasets</li>
+                        <li><span class="bullet-icon">✅</span>High-quality, labeled images for accurate ML training</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 4: Class Distribution -->
+            <div class="slide" data-slide="4">
+                <div class="slide-content">
+                    <div class="slide-icon">📈</div>
+                    <h2 class="slide-title">Class Distribution</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>🌾 Crop</th>
+                                    <th>🦠 Disease Classes</th>
+                                    <th>📸 Images</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="crop-icon">🌽</span>Corn</td>
+                                    <td>Common Rust, Gray Leaf Spot, Healthy, Northern Leaf Blight</td>
+                                    <td><strong>3,852</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="crop-icon">🥔</span>Potato</td>
+                                    <td>Early Blight, Healthy, Late Blight</td>
+                                    <td><strong>2,152</strong></td>
+                                </tr>
+                                <tr class="highlight-row">
+                                    <td><span class="crop-icon">🍚</span>Rice</td>
+                                    <td>Brown Spot, Healthy, Leaf Blast, Neck Blast</td>
+                                    <td><strong>4,078</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="crop-icon">🌾</span>Wheat</td>
+                                    <td>Brown Rust, Healthy, Yellow Rust</td>
+                                    <td><strong>2,942</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="crop-icon">🎍</span>Sugarcane</td>
+                                    <td>Red Rot, Healthy, Bacterial Blight</td>
+                                    <td><strong>300</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="table-note">
+                            <span class="note-icon">💡</span>
+                            Rice has the largest dataset with 4,078 images across 4 classes
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Model Architecture -->
+            <div class="slide" data-slide="5">
+                <div class="slide-content">
+                    <div class="slide-icon">🤖</div>
+                    <h2 class="slide-title">AI Model Architecture</h2>
+                    <ol class="numbered-list technical-list">
+                        <li><span class="step-icon">🔧</span>Data preprocessing and image augmentation</li>
+                        <li><span class="step-icon">🧠</span>Convolutional Neural Network (CNN) for feature extraction</li>
+                        <li><span class="step-icon">🎯</span>Multi-class classification into 17 disease categories</li>
+                        <li><span class="step-icon">📊</span>Training with cross-entropy loss and validation</li>
+                        <li><span class="step-icon">🚀</span>Model deployment via API for real-time inference</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Slide 6: System Workflow -->
+            <div class="slide" data-slide="6">
+                <div class="slide-content">
+                    <div class="slide-icon">⚡</div>
+                    <h2 class="slide-title">System Workflow</h2>
+                    <ul class="bullet-list workflow-list">
+                        <li><span class="bullet-icon">📱</span>Farmer uploads crop leaf image via web/mobile app</li>
+                        <li><span class="bullet-icon">☁️</span>Image stored securely using Cloudinary cloud storage</li>
+                        <li><span class="bullet-icon">🧠</span>AI/ML model processes image for disease detection</li>
+                        <li><span class="bullet-icon">📋</span>Prediction results sent back to farmer with confidence score</li>
+                        <li><span class="bullet-icon">💡</span>Actionable recommendations provided for treatment</li>
+                    </ul>
+                    <div class="diagram-placeholder workflow-diagram">
+                        <div class="placeholder-content">
+                            <h4>🔄 System Architecture Flow</h4>
+                            <div class="workflow-steps">
+                                <div class="workflow-step">
+                                    <span class="step-number">1</span>
+                                    <span class="step-label">Frontend<br/>👥 Rohan, Pousali, Sidhi</span>
+                                </div>
+                                <div class="workflow-arrow">→</div>
+                                <div class="workflow-step">
+                                    <span class="step-number">2</span>
+                                    <span class="step-label">Backend<br/>⚙️ Piyush, Shubham</span>
+                                </div>
+                                <div class="workflow-arrow">→</div>
+                                <div class="workflow-step">
+                                    <span class="step-number">3</span>
+                                    <span class="step-label">ML Model<br/>🤖 Shubham</span>
+                                </div>
+                                <div class="workflow-arrow">→</div>
+                                <div class="workflow-step">
+                                    <span class="step-number">4</span>
+                                    <span class="step-label">Database<br/>💾 Storage</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Tech Stack -->
+            <div class="slide" data-slide="7">
+                <div class="slide-content">
+                    <div class="slide-icon">🛠️</div>
+                    <h2 class="slide-title">Technology Stack</h2>
+                    <div class="tech-stack-grid">
+                        <div class="tech-category frontend-tech">
+                            <div class="category-header">
+                                <span class="category-icon">🎨</span>
+                                <h3>Frontend</h3>
+                            </div>
+                            <ul>
+                                <li>HTML5</li>
+                                <li>Tailwind CSS</li>
+                                <li>JavaScript</li>
+                                <li>Responsive Design</li>
+                            </ul>
+                        </div>
+                        <div class="tech-category backend-tech">
+                            <div class="category-header">
+                                <span class="category-icon">⚙️</span>
+                                <h3>Backend</h3>
+                            </div>
+                            <ul>
+                                <li>Node.js</li>
+                                <li>Express.js</li>
+                                <li>PostgreSQL</li>
+                                <li>Cloudinary API</li>
+                            </ul>
+                        </div>
+                        <div class="tech-category ml-tech">
+                            <div class="category-header">
+                                <span class="category-icon">🤖</span>
+                                <h3>Machine Learning</h3>
+                            </div>
+                            <ul>
+                                <li>CNN Model</li>
+                                <li>TensorFlow/PyTorch</li>
+                                <li>REST API</li>
+                                <li>Cloud Deployment</li>
+                            </ul>
+                        </div>
+                        <div class="tech-category cloud-tech">
+                            <div class="category-header">
+                                <span class="category-icon">☁️</span>
+                                <h3>Cloud & Storage</h3>
+                            </div>
+                            <ul>
+                                <li>Supabase</li>
+                                <li>Cloudinary</li>
+                                <li>PostgreSQL</li>
+                                <li>RESTful APIs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Team Structure & Roles -->
+            <div class="slide" data-slide="8">
+                <div class="slide-content">
+                    <div class="slide-icon">👥</div>
+                    <h2 class="slide-title">Team Structure & Roles</h2>
+                    <div class="teams-grid">
+                        <div class="team-card frontend-team">
+                            <div class="team-header">
+                                <span class="team-icon">🎨</span>
+                                <h3>Frontend Team</h3>
+                            </div>
+                            <p class="team-members">👨‍💻 Rohan • 👩‍💻 Pousali • 👩‍💻 Sidhiprada</p>
+                            <p class="responsibility">User interface, experience design, and farmer-friendly app development</p>
+                        </div>
+                        <div class="team-card backend-team">
+                            <div class="team-header">
+                                <span class="team-icon">⚙️</span>
+                                <h3>Backend Team</h3>
+                            </div>
+                            <p class="team-members">👨‍💻 Piyush • 👨‍💻 Shubham</p>
+                            <p class="responsibility">API development, database management, and system integration</p>
+                        </div>
+                        <div class="team-card ml-team">
+                            <div class="team-header">
+                                <span class="team-icon">🤖</span>
+                                <h3>ML/AI Team</h3>
+                            </div>
+                            <p class="team-members">👨‍💻 Shubham</p>
+                            <p class="responsibility">Model development, training, deployment, and performance optimization</p>
+                        </div>
+                    </div>
+                    <div class="team-note">
+                        <span class="note-icon">💡</span>
+                        Clear role separation ensures efficient development and expertise in each domain
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Challenges & Key Learnings -->
+            <div class="slide" data-slide="9">
+                <div class="slide-content">
+                    <div class="slide-icon">⚠️</div>
+                    <h2 class="slide-title">Challenges & Key Learnings</h2>
+                    <ul class="bullet-list challenges-list">
+                        <li><span class="bullet-icon">📊</span>Dataset imbalance: Sugarcane classes have only 300 images vs others with 1000+</li>
+                        <li><span class="bullet-icon">🔄</span>Data source diversity affects model consistency and generalization</li>
+                        <li><span class="bullet-icon">🌍</span>Need for more region-specific and field-condition data</li>
+                        <li><span class="bullet-icon">🔗</span>Complex integration between frontend, backend, and ML components</li>
+                        <li><span class="bullet-icon">⚡</span>Real-time inference optimization for mobile deployment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 10: Future Scope & Roadmap -->
+            <div class="slide" data-slide="10">
+                <div class="slide-content">
+                    <div class="slide-icon">🚀</div>
+                    <h2 class="slide-title">Future Scope & Roadmap</h2>
+                    <ul class="bullet-list future-list">
+                        <li><span class="bullet-icon">📱</span>Mobile app development for offline diagnosis capability</li>
+                        <li><span class="bullet-icon">🌍</span>Expand dataset with regional crop varieties and local diseases</li>
+                        <li><span class="bullet-icon">💡</span>Add treatment recommendations and farming best practices</li>
+                        <li><span class="bullet-icon">🔗</span>Integration with agricultural supply chains and experts</li>
+                        <li><span class="bullet-icon">📊</span>Analytics dashboard for farmers to track crop health trends</li>
+                        <li><span class="bullet-icon">🤖</span>Advanced AI features: severity assessment and yield prediction</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 11: Thank You -->
+            <div class="slide" data-slide="11">
+                <div class="slide-content closing-slide">
+                    <div class="closing-icon">🙏</div>
+                    <h1 class="main-title">Thank You</h1>
+                    <h2 class="subtitle">Questions & Answers</h2>
+                    <div class="closing-footer">
+                        <div class="project-summary">
+                            <span class="summary-icon">🌱</span>
+                            <strong>Agro Med</strong> - Empowering Farmers with AI
+                        </div>
+                        <div class="contact-info">
+                            <span class="contact-icon">📧</span>
+                            Contact: Team Agro Med
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Progress indicator -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
